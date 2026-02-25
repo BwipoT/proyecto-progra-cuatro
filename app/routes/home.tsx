@@ -1,13 +1,24 @@
-import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import Header from "../components/header";
+import Footer from "../components/footer";
+import type { MetaFunction } from "react-router";
 
-export function meta({}: Route.MetaArgs) {
+export const meta: MetaFunction = () => {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "Página Principal del Proyecto de Programación IV" },
+    { name: "description", content: "Contenido principal del proyecto de progra IV" },
+    { name: "author", content: "Andrey Gerardo Solís Carvajal" }
   ];
 }
 
 export default function Home() {
-  return <Welcome />;
+  return (
+    <>
+        <div className="app-container">
+          <Header />
+          <main className="main-content">Página principal</main>
+          <Footer />
+        </div>
+        
+    </>
+  );
 }
